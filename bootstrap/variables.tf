@@ -208,6 +208,20 @@ variable "budget_client_secret" {
   default     = ""
 }
 
+variable "assistant_client_id" {
+  type        = string
+  description = "Client ID of the assistant domain's Zitadel machine user. Written by `task zitadel:seed`"
+  sensitive   = true
+  default     = ""
+}
+
+variable "assistant_client_secret" {
+  type        = string
+  description = "Client secret of the assistant domain's Zitadel machine user. Written by `task zitadel:seed`"
+  sensitive   = true
+  default     = ""
+}
+
 variable "assistant_model_api_key" {
   type        = string
   description = "Deepseek API key for hempire assistant domain"

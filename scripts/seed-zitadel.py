@@ -22,6 +22,7 @@ TF_VARS = {
     'bank-api': ('TF_VAR_bank_client_id', 'TF_VAR_bank_client_secret'),
     'bridge-api': ('TF_VAR_bridge_client_id', 'TF_VAR_bridge_client_secret'),
     'budget-api': ('TF_VAR_budget_client_id', 'TF_VAR_budget_client_secret'),
+    'assistant-api': ('TF_VAR_assistant_client_id', 'TF_VAR_assistant_client_secret'),
 }
 
 @dataclass(frozen=True)
@@ -135,6 +136,7 @@ def desired_instance(zone, envs):
                     ServiceUser('bank-api', with_secret=True),
                     ServiceUser('bridge-api', with_secret=True),
                     ServiceUser('budget-api', with_secret=True),
+                    ServiceUser('assistant-api', with_secret=True),
                     ServiceUser('ledger-api', with_secret=False),
                 ),
             ),
@@ -143,6 +145,7 @@ def desired_instance(zone, envs):
             ProjectRoleGrant(INTERNAL_ORG, 'bank-api', INTERNAL_PROJECT, ('ledger-user',)),
             ProjectRoleGrant(INTERNAL_ORG, 'bridge-api', INTERNAL_PROJECT, ('ledger-user',)),
             ProjectRoleGrant(INTERNAL_ORG, 'budget-api', INTERNAL_PROJECT, ('ledger-user',)),
+            ProjectRoleGrant(INTERNAL_ORG, 'assistant-api', INTERNAL_PROJECT, ('ledger-user',)),
         ),
         org_memberships=(
             OrgMembership(CUSTOMER_ORG, INTERNAL_ORG, 'crm-api', ('ORG_OWNER', 'ORG_USER_MANAGER')),
