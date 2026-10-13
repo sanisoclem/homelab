@@ -13,9 +13,19 @@ from dataclasses import dataclass, field
 CUSTOMER_ORG = 'hempire-customers'
 INTERNAL_ORG = 'hempire-internal'
 CUSTOMER_PROJECT = 'Customer Facing APIs'
+CONNECTED_APP_PROJECT = 'Connected Apps'
 INTERNAL_PROJECT = 'Internal APIs'
 BFF_APP = 'Application BFF'
+MCP_APP = 'MCP Server'
 ADMIN_APP = 'Admin Portal'
+ADMIN_MCP_APP = 'Admin MCP Server'
+
+WEB_APP = 'OIDC_APP_TYPE_WEB'
+NATIVE_APP = 'OIDC_APP_TYPE_NATIVE'
+
+CLAUDE_CODE_CALLBACK = 'http://localhost:19877/callback'
+OPENCODE_CALLBACK = 'http://127.0.0.1:19876/mcp/oauth/callback'
+MCP_CLIENT_CALLBACKS = (CLAUDE_CODE_CALLBACK, OPENCODE_CALLBACK)
 
 TF_VARS = {
     'crm-api': (None, 'TF_VAR_crm_zitadel_client_secret'),
@@ -34,6 +44,7 @@ class Role:
 @dataclass(frozen=True)
 class OidcApp:
     name: str
+    app_type: str
     redirect_uris: tuple
     post_logout_redirect_uris: tuple
     dev_mode: bool
@@ -95,8 +106,27 @@ def desired_instance(zone, envs):
                         apps=(
                             OidcApp(
                                 name=BFF_APP,
+                                app_type=WEB_APP,
                                 redirect_uris=login_callbacks('app', zone, envs),
                                 post_logout_redirect_uris=post_logout_urls('app', zone, envs),
+                                dev_mode=False,
+                                access_token_role_assertion=False,
+                                id_token_userinfo_assertion=False,
+                            ),
+                        ),
+                    ),
+                    Project(
+                        name=CONNECTED_APP_PROJECT,
+                        role_assertion=False,
+                        role_check=False,
+                        project_check=False,
+                        roles=(),
+                        apps=(
+                            OidcApp(
+                                name=MCP_APP,
+                                app_type=NATIVE_APP,
+                                redirect_uris=MCP_CLIENT_CALLBACKS,
+                                post_logout_redirect_uris=(),
                                 dev_mode=False,
                                 access_token_role_assertion=False,
                                 id_token_userinfo_assertion=False,
@@ -122,11 +152,21 @@ def desired_instance(zone, envs):
                         apps=(
                             OidcApp(
                                 name=ADMIN_APP,
+                                app_type=WEB_APP,
                                 redirect_uris=login_callbacks('admin', zone, envs),
                                 post_logout_redirect_uris=(),
                                 dev_mode=True,
                                 access_token_role_assertion=True,
                                 id_token_userinfo_assertion=True,
+                            ),
+                            OidcApp(
+                                name=ADMIN_MCP_APP,
+                                app_type=NATIVE_APP,
+                                redirect_uris=MCP_CLIENT_CALLBACKS,
+                                post_logout_redirect_uris=(),
+                                dev_mode=False,
+                                access_token_role_assertion=True,
+                                id_token_userinfo_assertion=False,
                             ),
                         ),
                     ),
@@ -362,7 +402,7 @@ def ensure_oidc_app(api, org_id, project_id, app, outcome):
         'redirectUris': list(app.redirect_uris),
         'responseTypes': ['OIDC_RESPONSE_TYPE_CODE'],
         'grantTypes': ['OIDC_GRANT_TYPE_AUTHORIZATION_CODE', 'OIDC_GRANT_TYPE_REFRESH_TOKEN'],
-        'appType': 'OIDC_APP_TYPE_WEB',
+        'appType': app.app_type,
         'authMethodType': 'OIDC_AUTH_METHOD_TYPE_NONE',
         'postLogoutRedirectUris': list(app.post_logout_redirect_uris),
         'version': 'OIDC_VERSION_1_0',
@@ -419,15 +459,19 @@ def seeded_identifiers(api):
     customer_projects = api.search('/management/v1/projects/_search', org=customer_org_id)
     internal_projects = api.search('/management/v1/projects/_search', org=internal_org_id)
     customer_project = require(find_by(customer_projects, 'name', CUSTOMER_PROJECT), CUSTOMER_PROJECT)
+    connected_app_project = require(find_by(customer_projects, 'name', CONNECTED_APP_PROJECT), CONNECTED_APP_PROJECT)
     internal_project = require(find_by(internal_projects, 'name', INTERNAL_PROJECT), INTERNAL_PROJECT)
     return {
         'CUSTOMER_AUDIENCE': customer_project['id'],
+        'CONNECTED_APP_AUDIENCE': connected_app_project['id'],
         'INTERNAL_AUDIENCE': internal_project['id'],
         'BACKEND_AUTH_CUSTOMER_ORG_ID': customer_org_id,
         'CUSTOMER_ORG_DOMAIN': primary_domain(customer_org),
         'INTERNAL_ORG_ID': internal_org_id,
         'BFF_CLIENT_ID': oidc_client_id(api, customer_org_id, customer_project['id'], BFF_APP),
+        'MCP_CLIENT_ID': oidc_client_id(api, customer_org_id, connected_app_project['id'], MCP_APP),
         'ADMIN_CLIENT_ID': oidc_client_id(api, internal_org_id, internal_project['id'], ADMIN_APP),
+        'ADMIN_MCP_CLIENT_ID': oidc_client_id(api, internal_org_id, internal_project['id'], ADMIN_MCP_APP),
     }
 
 def oidc_client_id(api, org_id, project_id, app_name):
