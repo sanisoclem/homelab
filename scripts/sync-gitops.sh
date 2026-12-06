@@ -30,6 +30,8 @@ LLM_ENDPOINT="${LLM_ENDPOINT:?}" \
 EGRESS_GATEWAY="${TF_VAR_egress_gateway:?}" \
 EGRESS_SUBNET="${EGRESS_SUBNET:?}" \
 EGRESS_POD_RANGE="${EGRESS_POD_RANGE:?}" \
+EGRESS_TRANSMISSION_ADDRESS="${EGRESS_TRANSMISSION_ADDRESS:?}" \
+EGRESS_NATPMP_GATEWAY="${EGRESS_NATPMP_GATEWAY:?}" \
 NAMESERVERS="${TF_VAR_nameservers:?}" \
   python3 - "$PLATFORM_DIR" "$HOME_DIR" <<'PYEOF'
 import json, os, re, sys
@@ -56,6 +58,8 @@ home = {
     'EGRESS_GATEWAY':     os.environ['EGRESS_GATEWAY'],
     'EGRESS_SUBNET':      os.environ['EGRESS_SUBNET'],
     'EGRESS_POD_RANGE':   os.environ['EGRESS_POD_RANGE'],
+    'EGRESS_TRANSMISSION_ADDRESS': os.environ['EGRESS_TRANSMISSION_ADDRESS'],
+    'EGRESS_NATPMP_GATEWAY': os.environ['EGRESS_NATPMP_GATEWAY'],
     'DNS_SERVERS':        ','.join(json.loads(os.environ['NAMESERVERS'])),
 }
 

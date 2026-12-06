@@ -116,7 +116,7 @@ storj_folder() {
 }
 
 ensure_storj_backups() {
-  ensure_storj_backup "/mnt/$APPS_DATASET" "$STORJ_BUCKET" "$(storj_folder "$APPS_DATASET")" 3 '*' 60
+  ensure_storj_backup "/mnt/$APPS_DATASET" "$STORJ_BUCKET" "$(storj_folder "$APPS_DATASET")" 3 mon,tue,wed,thu,fri,sat 60
   for leaf in $(leaf_datasets "$SERVICE_DATASET"); do
     ensure_storj_backup "/mnt/$leaf" "$STORJ_BUCKET" "$(storj_folder "$leaf")" 2 sat 52
   done
