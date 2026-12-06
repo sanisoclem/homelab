@@ -49,7 +49,7 @@ Not recoverable by design: `NAS_SCRATCH_DATASET`, datasets without a TrueCloud t
 7. Check:
    - `kubectl get clusters.postgresql.cnpg.io -A`: every cluster healthy.
    - `kubectl get replicationdestinations -A`: every one has a `lastSyncTime`.
-   - Paperless shows its documents, Emby its users and watch state, Zitadel lets you log in.
+   - Immich shows its photos, Plex its library, Emby its users and watch state.
    - Run each TrueCloud task once from the UI.
 
 ## Drill

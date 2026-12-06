@@ -9,9 +9,10 @@ data "terraform_remote_state" "cluster" {
 module "bootstrap" {
   source = "../modules/cluster-bootstrap"
 
-  kubeconfig_path      = var.kubeconfig_path
-  egress_nodes         = data.terraform_remote_state.cluster.outputs.egress_nodes
-  argocd_chart_version = var.argocd_chart_version
+  kubeconfig_path        = var.kubeconfig_path
+  egress_nodes           = data.terraform_remote_state.cluster.outputs.egress_nodes
+  egress_nodes_dedicated = var.egress_workers_dedicated
+  argocd_chart_version   = var.argocd_chart_version
 
   gitops_repos = {
     platform = var.platform_repo_url

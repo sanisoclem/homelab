@@ -3,6 +3,12 @@ variable "kubeconfig_path" {
   description = "Kubeconfig written by the cluster root module"
 }
 
+variable "egress_workers_dedicated" {
+  type        = bool
+  description = "Taint the egress workers so only workloads that need the tunnel run there. False when an egress worker is also the general worker"
+  default     = true
+}
+
 variable "argocd_chart_version" {
   type        = string
   description = "argo-cd Helm chart version"

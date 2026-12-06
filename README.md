@@ -65,7 +65,7 @@ Turn off short-lived tokens. It seems to be turned on by default for new apps no
 task up
 ```
 
-This also bootstraps all the gitops repos and seeds zitadel. So all gitops repos must be pushed, especially platform repo so zitadel can start and be seeded within the time limit.
+This also bootstraps the gitops repos, so push them first: Argo CD reads the pushed revision.
 
 With the NAS intact, this brings a new cluster back as it was: Postgres restores from its WAL archive, `block-backed` volumes from their last hourly backup, and NFS data is where it was.
 

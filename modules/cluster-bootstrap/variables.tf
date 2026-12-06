@@ -36,8 +36,14 @@ variable "platform_path" {
 
 variable "egress_nodes" {
   type        = list(string)
-  description = "Workers holding an interface on the egress VLAN. They are labelled and tainted here rather than in the machine config, because NodeRestriction forbids a worker setting either on itself"
+  description = "Workers holding an interface on the egress VLAN. They are labelled, and tainted when dedicated, here rather than in the machine config, because NodeRestriction forbids a worker setting either on itself"
   default     = []
+}
+
+variable "egress_nodes_dedicated" {
+  type        = bool
+  description = "Taint the egress nodes so only workloads that need the tunnel run there. False when an egress node is also the general worker"
+  default     = true
 }
 
 variable "kubeconfig_path" {

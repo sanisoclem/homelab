@@ -100,7 +100,7 @@ variable "egress_gateway" {
 
 variable "egress_workers" {
   type        = map(string)
-  description = "Workers that get a second interface on the egress VLAN, as worker number => address in CIDR form. They are labelled and tainted egress=vpn, so only workloads that ask for it land there"
+  description = "Workers that get a second interface on the egress VLAN, as worker number => address in CIDR form. They are labelled egress=vpn so workloads that need the tunnel can select them"
   default     = {}
 }
 
@@ -132,7 +132,7 @@ variable "egress_worker_vcpu" {
 
 variable "egress_worker_memory_mb" {
   type        = number
-  description = "RAM in MiB for a worker on the egress VLAN. Only the workloads that need the tunnel are allowed onto it, so it is usually much smaller than a general worker. Null to size it like any other worker"
+  description = "RAM in MiB for a worker on the egress VLAN. A dedicated one carries only the workloads that need the tunnel, so it is usually much smaller than a general worker. Null to size it like any other worker"
   default     = null
 }
 

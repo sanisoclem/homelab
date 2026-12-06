@@ -356,7 +356,7 @@ resource "kubernetes_labels" "egress" {
 }
 
 resource "kubernetes_node_taint" "egress" {
-  for_each = toset(var.egress_nodes)
+  for_each = var.egress_nodes_dedicated ? toset(var.egress_nodes) : toset([])
 
   metadata {
     name = each.key

@@ -10,7 +10,6 @@ resolve() {
 }
 
 PLATFORM_DIR=$(resolve "${TF_VAR_platform_path:-../platform-gitops}")
-HEMPIRE_DIR=$(resolve "${TF_VAR_hempire_path:-../gitops}")
 HOME_DIR=$(resolve "${TF_VAR_home_path:-../home-gitops}")
 
 echo "Reading cluster outputs..."
@@ -19,8 +18,8 @@ cluster_out=$(tofu -chdir="$ROOT/cluster" output -json)
 CLUSTER_OUT="$cluster_out" \
   GITHUB_ORG="${GITHUB_ORG:?GITHUB_ORG is not set}" \
   PLATFORM_REPO_URL="${TF_VAR_platform_repo_url:?}" \
-  HEMPIRE_REPO_URL="${TF_VAR_hempire_repo_url:?}" \
   HOME_REPO_URL="${TF_VAR_home_repo_url:?}" \
+  PARENT_DOMAIN="${TF_VAR_parent_domain:?}" \
 NAS_MEDIA_PATH="${NAS_MEDIA_PATH:?}" \
 NAS_PHOTOS_PATH="${NAS_PHOTOS_PATH:?}" \
 NAS_KNOWLEDGE_PATH="${NAS_KNOWLEDGE_PATH:?}" \
@@ -32,24 +31,18 @@ EGRESS_GATEWAY="${TF_VAR_egress_gateway:?}" \
 EGRESS_SUBNET="${EGRESS_SUBNET:?}" \
 EGRESS_POD_RANGE="${EGRESS_POD_RANGE:?}" \
 NAMESERVERS="${TF_VAR_nameservers:?}" \
-  python3 - "$PLATFORM_DIR" "$HEMPIRE_DIR" "$HOME_DIR" <<'PYEOF'
+  python3 - "$PLATFORM_DIR" "$HOME_DIR" <<'PYEOF'
 import json, os, re, sys
 
-platform_dir, hempire_dir, home_dir = sys.argv[1:4]
+platform_dir, home_dir = sys.argv[1:3]
 cluster = {key: value['value'] for key, value in json.loads(os.environ['CLUSTER_OUT']).items()}
 
-zone = cluster['dns_zone']
 apps_path = f"/mnt/{cluster['nas_dataset']}/apps"
-
-auth = {
-    'DNS_ZONE':      zone,
-    'ZITADEL_URL':   f'https://a.{zone}',
-    'AUTH_JWKS_URI': f'https://a.{zone}/oauth/v2/keys',
-}
 
 home = {
     'TZ':                 os.environ['HOME_TZ'],
     'HOME_ZONE':          cluster['home_dns_zone'],
+    'PARENT_ZONE':        os.environ['PARENT_DOMAIN'],
     'NAS_HOST':           cluster['nas_host'],
     'NAS_MEDIA_PATH':     os.environ['NAS_MEDIA_PATH'],
     'NAS_PHOTOS_PATH':    os.environ['NAS_PHOTOS_PATH'],
@@ -66,12 +59,11 @@ home = {
 }
 
 platform = {
-    **auth,
+    'DNS_ZONE':          cluster['dns_zone'],
+    'PARENT_ZONE':       os.environ['PARENT_DOMAIN'],
     'HOME_GATEWAY_IP':   cluster['home_gateway_ip'],
     'HOME_ZONE':         cluster['home_dns_zone'],
-    'HEMPIRE_ZONE':      cluster['hempire_dns_zone'],
     'repoURL':           os.environ['PLATFORM_REPO_URL'],
-    'hempireRepoURL':    os.environ['HEMPIRE_REPO_URL'],
     'homeRepoURL':       os.environ['HOME_REPO_URL'],
     'GATEWAY_IP':        cluster['gateway_ip'],
     'METALLB_POOL':      cluster['metallb_pool'],
@@ -104,14 +96,11 @@ def patch(path, values):
 
 
 patch(f'{platform_dir}/config/cluster-config.yaml', platform)
-patch(f'{hempire_dir}/config/cluster-config.yaml',
-      {**auth, 'DNS_ZONE': cluster['hempire_dns_zone'], 'S3_ENDPOINT': cluster['s3_endpoint'],
-       'S3_BACKUP_BUCKET': os.environ['S3_BACKUP_BUCKET']})
 patch(f'{home_dir}/config/cluster-config.yaml', home)
 PYEOF
 
 dirty=0
-for dir in "$PLATFORM_DIR" "$HEMPIRE_DIR" "$HOME_DIR"; do
+for dir in "$PLATFORM_DIR" "$HOME_DIR"; do
   git -C "$dir" diff --quiet -- config/cluster-config.yaml && continue
   dirty=1
   git -C "$dir" --no-pager diff -- config/cluster-config.yaml
