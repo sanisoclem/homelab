@@ -115,12 +115,6 @@ tasks:
     cmds:
       - tofu output -raw kubeconfig_path
 
-  grafana:password:
-    desc: "Print Grafana's break-glass local admin password"
-    dir: bootstrap
-    cmds:
-      - tofu output -raw grafana_admin_password
-
   summary:
     desc: "Print what the cluster is and what still needs doing by hand"
     dir: cluster
@@ -138,9 +132,6 @@ tasks:
           | python3 -c 'import json,sys; [print(f"    {k:24} {v}") for k, v in sorted(json.load(sys.stdin).items())]'
         printf "\n  ----------------------------------------------------------------\n"
         printf "  Break-glass logins (kept in .env)\n\n"
-        printf "  Grafana   https://grafana.%s\n" "$(tofu output -raw dns_zone)"
-        printf "    user      admin\n"
-        printf "    password  %s\n" "$(tofu -chdir=../bootstrap output -raw grafana_admin_password)"
         printf "  pgAdmin   https://pgadmin.%s\n" "$(tofu output -raw dns_zone)"
         printf "    user      %s\n" "$(tofu output -raw letsencrypt_email)"
         printf "    password  %s\n" "$(tofu -chdir=../bootstrap output -raw pgadmin_admin_password)"
