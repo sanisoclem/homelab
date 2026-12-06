@@ -242,6 +242,12 @@ variable "plex_claim_token" {
   default     = ""
 }
 
+variable "transmission_password" {
+  type        = string
+  description = "Password for Transmission's web UI and RPC, user tx"
+  sensitive   = true
+}
+
 variable "immichframe_api_key" {
   type        = string
   description = "Immich API key ImmichFrame reads the library with; generated inside Immich"

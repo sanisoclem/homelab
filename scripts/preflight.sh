@@ -27,7 +27,7 @@ for name in TF_VAR_grafana_admin_password TF_VAR_pgadmin_admin_password TF_VAR_z
   TF_VAR_hempire_db_password TF_VAR_zitadel_db_password TF_VAR_immich_db_password TF_VAR_paperless_db_password \
   TF_VAR_meilisearch_master_key TF_VAR_karakeep_nextauth_secret TF_VAR_paperless_secret_key \
   TF_VAR_paperless_admin_password TF_VAR_couchdb_password TF_VAR_couchdb_secret TF_VAR_couchdb_erlang_cookie \
-  TF_VAR_volsync_restic_password; do
+  TF_VAR_volsync_restic_password TF_VAR_transmission_password; do
   [ -n "${!name:-}" ] || missing+=("$name is unset in .env; restore it from the password manager, or on a first install generate it once with \`openssl rand -hex 32\`")
 done
 

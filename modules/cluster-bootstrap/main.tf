@@ -329,6 +329,17 @@ resource "kubernetes_secret" "plex" {
   }
 }
 
+resource "kubernetes_secret" "transmission" {
+  metadata {
+    name      = "transmission"
+    namespace = kubernetes_namespace.secrets.metadata[0].name
+  }
+
+  data = {
+    password = var.transmission_password
+  }
+}
+
 resource "kubernetes_secret" "renovate" {
   metadata {
     name      = "renovate"

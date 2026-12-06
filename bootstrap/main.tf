@@ -52,9 +52,10 @@ module "bootstrap" {
   s3_access_key   = var.s3_access_key
   s3_secret_key   = var.s3_secret_key
 
-  renovate_token      = var.renovate_token
-  plex_claim_token    = var.plex_claim_token
-  immichframe_api_key = var.immichframe_api_key
+  renovate_token        = var.renovate_token
+  plex_claim_token      = var.plex_claim_token
+  transmission_password = var.transmission_password
+  immichframe_api_key   = var.immichframe_api_key
 
   paperless_r2_access_key_id     = var.paperless_r2_access_key_id
   paperless_r2_secret_access_key = var.paperless_r2_secret_access_key
