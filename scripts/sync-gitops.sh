@@ -43,6 +43,7 @@ home = {
     'TZ':                 os.environ['HOME_TZ'],
     'HOME_ZONE':          cluster['home_dns_zone'],
     'PARENT_ZONE':        os.environ['PARENT_DOMAIN'],
+    'HOME_GATEWAY_IP':    cluster['home_gateway_ip'],
     'NAS_HOST':           cluster['nas_host'],
     'NAS_MEDIA_PATH':     os.environ['NAS_MEDIA_PATH'],
     'NAS_PHOTOS_PATH':    os.environ['NAS_PHOTOS_PATH'],
