@@ -61,49 +61,6 @@ variable "github_user" {
   description = "GitHub account the repo tokens belong to"
 }
 
-variable "registry_host" {
-  type        = string
-  description = "Host the cluster's own image registry answers on. It is the name in every app image reference, so it must match the one the gitops repos use"
-
-  validation {
-    condition     = length(var.registry_host) > 0
-    error_message = "registry_host must not be empty."
-  }
-}
-
-variable "registry_ci_password_hash" {
-  type        = string
-  description = "bcrypt hash of the registry's ci password, as htpasswd writes it. The plaintext belongs to the build pipeline and is never held here"
-  sensitive   = true
-
-  validation {
-    condition     = length(var.registry_ci_password_hash) > 0
-    error_message = "registry_ci_password_hash must not be empty."
-  }
-}
-
-variable "registry_puller_password_hash" {
-  type        = string
-  description = "bcrypt hash of the registry's puller password, as htpasswd writes it. It must hash registry_puller_password or no pod can pull"
-  sensitive   = true
-
-  validation {
-    condition     = length(var.registry_puller_password_hash) > 0
-    error_message = "registry_puller_password_hash must not be empty."
-  }
-}
-
-variable "registry_puller_password" {
-  type        = string
-  description = "Password the pull secret presents as the registry's puller user. Written once by scripts/registry-credentials.sh and reused, so the secret does not churn on every apply. Nothing restored depends on it: regenerate it and the next apply reconciles"
-  sensitive   = true
-
-  validation {
-    condition     = length(var.registry_puller_password) > 0
-    error_message = "registry_puller_password must not be empty."
-  }
-}
-
 variable "sso_client_id" {
   type        = string
   description = "Client ID of the GitHub OAuth app both Argo CD and Grafana authenticate against; it carries a redirect URI for each"
@@ -124,24 +81,6 @@ variable "cloudflare_api_token" {
   validation {
     condition     = length(var.cloudflare_api_token) > 0
     error_message = "cloudflare_api_token must not be empty."
-  }
-}
-
-variable "cloudflare_hempire_api_token" {
-  type        = string
-  description = "Cloudflare API token for the hempire zone. cert-manager picks a DNS-01 solver by zone, so a certificate for that domain is issued with this credential rather than the cluster's"
-  sensitive   = true
-  default     = ""
-}
-
-variable "zitadel_masterkey" {
-  type        = string
-  description = "Zitadel symmetric-encryption masterkey, exactly 32 chars. NEVER change it while Zitadel is live — everything it has encrypted becomes unreadable"
-  sensitive   = true
-
-  validation {
-    condition     = length(var.zitadel_masterkey) == 32
-    error_message = "zitadel_masterkey must be exactly 32 characters."
   }
 }
 
@@ -175,13 +114,6 @@ variable "s3_secret_key" {
   type        = string
   description = "MinIO secret key for that bucket"
   sensitive   = true
-}
-
-variable "app_secrets" {
-  type        = map(string)
-  description = "App secrets shared by every environment on this cluster; each key becomes a key of the app-secrets source Secret"
-  sensitive   = true
-  default     = {}
 }
 
 variable "plex_claim_token" {
@@ -235,9 +167,6 @@ variable "stable_secrets" {
   type = object({
     grafana_admin_password   = string
     pgadmin_admin_password   = string
-    zitadel_admin_password   = string
-    hempire_db_password      = string
-    zitadel_db_password      = string
     immich_db_password       = string
     paperless_db_password    = string
     meilisearch_master_key   = string

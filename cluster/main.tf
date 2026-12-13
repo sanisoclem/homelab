@@ -66,8 +66,7 @@ resource "local_sensitive_file" "talosconfig" {
 }
 
 locals {
-  dns_zone     = var.cluster_subdomain == "" ? var.parent_domain : "${var.cluster_subdomain}.${var.parent_domain}"
-  hempire_zone = var.hempire_subdomain == "" ? var.hempire_domain : "${var.hempire_subdomain}.${var.hempire_domain}"
+  dns_zone = var.cluster_subdomain == "" ? var.parent_domain : "${var.cluster_subdomain}.${var.parent_domain}"
 }
 
 data "cloudflare_zone" "parent" {
@@ -90,27 +89,6 @@ resource "cloudflare_dns_record" "home_wildcard" {
   name    = "*.${var.home_subdomain}.${local.dns_zone}"
   type    = "A"
   content = var.home_gateway_ip
-  ttl     = 300
-  proxied = false
-}
-
-data "cloudflare_zone" "hempire" {
-  count    = var.hempire_domain == "" ? 0 : 1
-  provider = cloudflare.hempire
-
-  filter = {
-    name = var.hempire_domain
-  }
-}
-
-resource "cloudflare_dns_record" "hempire_wildcard" {
-  count    = var.hempire_domain == "" ? 0 : 1
-  provider = cloudflare.hempire
-
-  zone_id = data.cloudflare_zone.hempire[0].zone_id
-  name    = "*.${local.hempire_zone}"
-  type    = "A"
-  content = var.gateway_ip
   ttl     = 300
   proxied = false
 }

@@ -1,13 +1,3 @@
-locals {
-  registry_dockerconfig = jsonencode({
-    auths = {
-      (var.registry_host) = {
-        auth = base64encode("puller:${var.registry_puller_password}")
-      }
-    }
-  })
-}
-
 resource "kubernetes_namespace" "argocd" {
   metadata {
     name = "argocd"
@@ -17,18 +7,6 @@ resource "kubernetes_namespace" "argocd" {
 resource "kubernetes_namespace" "secrets" {
   metadata {
     name = "secrets"
-  }
-}
-
-resource "kubernetes_secret" "hempire_db" {
-  metadata {
-    name      = "hempire-db"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = {
-    username = "hempire"
-    password = var.stable_secrets.hempire_db_password
   }
 }
 
@@ -80,9 +58,6 @@ resource "kubernetes_secret" "pgadmin" {
     password      = var.stable_secrets.pgadmin_admin_password
 
     pgpass = join("\n", [
-      "hempire-db-rw.env-prod.svc.cluster.local:5432:*:hempire:${var.stable_secrets.hempire_db_password}",
-      "hempire-db-rw.env-test.svc.cluster.local:5432:*:hempire:${var.stable_secrets.hempire_db_password}",
-      "zitadel-db-rw.zitadel.svc.cluster.local:5432:*:zitadel:${var.stable_secrets.zitadel_db_password}",
       "postgres-rw.home-services.svc.cluster.local:5432:*:immich:${var.stable_secrets.immich_db_password}",
       "postgres-rw.home-services.svc.cluster.local:5432:*:paperless:${var.stable_secrets.paperless_db_password}",
     ])
@@ -97,30 +72,6 @@ resource "kubernetes_secret" "cloudflare" {
 
   data = {
     api-token = var.cloudflare_api_token
-  }
-}
-
-resource "kubernetes_secret" "cloudflare_hempire" {
-  metadata {
-    name      = "cloudflare-hempire"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = {
-    api-token = var.cloudflare_hempire_api_token
-  }
-}
-
-resource "kubernetes_secret" "zitadel" {
-  metadata {
-    name      = "zitadel"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = {
-    masterkey      = var.zitadel_masterkey
-    admin-password = var.stable_secrets.zitadel_admin_password
-    db-password    = var.stable_secrets.zitadel_db_password
   }
 }
 
@@ -201,38 +152,6 @@ resource "kubernetes_secret" "volsync_restic" {
     RESTIC_PASSWORD       = var.stable_secrets.volsync_restic_password
     AWS_ACCESS_KEY_ID     = var.s3_access_key
     AWS_SECRET_ACCESS_KEY = var.s3_secret_key
-  }
-}
-
-resource "kubernetes_secret" "app_secrets" {
-  metadata {
-    name      = "app-secrets"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = var.app_secrets
-}
-
-resource "kubernetes_secret" "registry_pull" {
-  metadata {
-    name      = "registry-pull"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = {
-    dockerconfigjson = local.registry_dockerconfig
-  }
-}
-
-resource "kubernetes_secret" "zot" {
-  metadata {
-    name      = "zot"
-    namespace = kubernetes_namespace.secrets.metadata[0].name
-  }
-
-  data = {
-    ciPasswordHash     = var.registry_ci_password_hash
-    pullerPasswordHash = var.registry_puller_password_hash
   }
 }
 

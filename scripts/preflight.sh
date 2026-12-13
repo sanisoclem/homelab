@@ -3,7 +3,7 @@ set -euo pipefail
 
 missing=()
 
-for tool in tofu kubectl helm talosctl openssl python3 jq curl htpasswd gh; do
+for tool in tofu kubectl helm talosctl openssl python3 jq curl; do
   command -v "$tool" >/dev/null || missing+=("$tool is not on PATH")
 done
 
@@ -18,13 +18,12 @@ for name in TF_VAR_proxmox_endpoint TF_VAR_proxmox_node TF_VAR_proxmox_api_token
   TF_VAR_vm_datastore_id TF_VAR_cloudflare_api_token TF_VAR_controlplane_vip \
   TF_VAR_truenas_api_key TRUECLOUD_PASSWORD STORJ_BUCKET \
   NAS_USER_DATASET NAS_SERVICE_DATASET NAS_SCRATCH_DATASET NAS_S3_DATASET \
-  S3_BACKUP_BUCKET HOME_TZ LLM_ENDPOINT TF_VAR_egress_gateway EGRESS_SUBNET EGRESS_POD_RANGE \
-  REGISTRY_HOST HEMPIRE_REPO; do
+  S3_BACKUP_BUCKET HOME_TZ LLM_ENDPOINT TF_VAR_egress_gateway EGRESS_SUBNET EGRESS_POD_RANGE; do
   require "$name"
 done
 
-for name in TF_VAR_grafana_admin_password TF_VAR_pgadmin_admin_password TF_VAR_zitadel_admin_password \
-  TF_VAR_hempire_db_password TF_VAR_zitadel_db_password TF_VAR_immich_db_password TF_VAR_paperless_db_password \
+for name in TF_VAR_grafana_admin_password TF_VAR_pgadmin_admin_password \
+  TF_VAR_immich_db_password TF_VAR_paperless_db_password \
   TF_VAR_meilisearch_master_key TF_VAR_karakeep_nextauth_secret TF_VAR_paperless_secret_key \
   TF_VAR_paperless_admin_password TF_VAR_couchdb_password TF_VAR_couchdb_secret TF_VAR_couchdb_erlang_cookie \
   TF_VAR_volsync_restic_password TF_VAR_transmission_password; do
@@ -107,7 +106,7 @@ if [ -n "${TF_VAR_s3_endpoint:-}" ]; then
     missing+=("rustfs at ${TF_VAR_s3_endpoint} is not answering; the databases and block-backed volumes restore from it")
 fi
 
-for path in "${TF_VAR_platform_path:-}" "${TF_VAR_hempire_path:-}" "${TF_VAR_home_path:-}"; do
+for path in "${TF_VAR_platform_path:-}" "${TF_VAR_home_path:-}"; do
   [ -n "$path" ] || continue
   [ -d "bootstrap/$path" ] || missing+=("no checkout at bootstrap/$path")
 done

@@ -252,25 +252,6 @@ variable "home_subdomain" {
   default     = "svc"
 }
 
-variable "hempire_domain" {
-  type        = string
-  description = "Registered domain the hempire environments keep their hostnames on. A different Cloudflare account from parent_domain, hence a second token"
-  default     = ""
-}
-
-variable "hempire_subdomain" {
-  type        = string
-  description = "Label under hempire_domain the hempire environments live at; empty to put them directly at *.<hempire_domain>"
-  default     = ""
-}
-
-variable "cloudflare_hempire_api_token" {
-  type        = string
-  description = "Cloudflare API token with Zone:Read and Zone:DNS:Edit on hempire_domain. Used for that wildcard record and, in cluster, for the DNS-01 solver selected for that zone"
-  sensitive   = true
-  default     = ""
-}
-
 variable "letsencrypt_email" {
   type        = string
   description = "Contact address on the Let's Encrypt account cert-manager registers"

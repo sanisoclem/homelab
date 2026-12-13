@@ -26,10 +26,6 @@ output "home_dns_zone" {
   value = "${var.home_subdomain}.${local.dns_zone}"
 }
 
-output "hempire_dns_zone" {
-  value = local.hempire_zone
-}
-
 output "metallb_pool" {
   value = var.metallb_pool
 }
