@@ -144,6 +144,47 @@ variable "renovate_token" {
   default     = ""
 }
 
+variable "finance_claude_code_oauth_token" {
+  type        = string
+  description = "Subscription token the finance assistant runs Claude Code with, from claude setup-token"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_slack_bot_token" {
+  type        = string
+  description = "Bot token (xoxb-) of the finance assistant's Slack app"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_slack_app_token" {
+  type        = string
+  description = "App-level token (xapp-, connections:write) of the finance assistant's Slack app"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_slack_owner_id" {
+  type        = string
+  description = "Slack member ID of the only person the finance assistant takes messages from"
+  default     = ""
+}
+
+variable "finance_redbark_api_key" {
+  type        = string
+  description = "Read-only Redbark API key the finance assistant reaches Redbark's MCP with"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_ghcr_token" {
+  type        = string
+  description = "Classic GitHub token of github_user with only read:packages, to pull the finance assistant's private images"
+  sensitive   = true
+  default     = ""
+}
+
 variable "grafana_admin_password" {
   type        = string
   description = "Grafana break-glass local admin password"

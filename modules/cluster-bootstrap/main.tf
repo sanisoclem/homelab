@@ -270,6 +270,23 @@ resource "kubernetes_secret" "renovate" {
   }
 }
 
+resource "kubernetes_secret" "finance_assistant" {
+  metadata {
+    name      = "finance-assistant"
+    namespace = kubernetes_namespace.secrets.metadata[0].name
+  }
+
+  data = {
+    claude-code-oauth-token = var.finance_assistant.claude_code_oauth_token
+    slack-bot-token         = var.finance_assistant.slack_bot_token
+    slack-app-token         = var.finance_assistant.slack_app_token
+    slack-owner-id          = var.finance_assistant.slack_owner_id
+    redbark-api-key         = var.finance_assistant.redbark_api_key
+    ghcr-user               = var.github_user
+    ghcr-token              = var.finance_assistant.ghcr_token
+  }
+}
+
 resource "kubernetes_labels" "egress" {
   for_each = toset(var.egress_nodes)
 

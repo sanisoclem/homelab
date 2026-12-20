@@ -52,6 +52,15 @@ module "bootstrap" {
   paperless_r2_secret_access_key = var.paperless_r2_secret_access_key
   cloudflare_account_id          = var.cloudflare_account_id
 
+  finance_assistant = {
+    claude_code_oauth_token = var.finance_claude_code_oauth_token
+    slack_bot_token         = var.finance_slack_bot_token
+    slack_app_token         = var.finance_slack_app_token
+    slack_owner_id          = var.finance_slack_owner_id
+    redbark_api_key         = var.finance_redbark_api_key
+    ghcr_token              = var.finance_ghcr_token
+  }
+
   stable_secrets = {
     grafana_admin_password   = var.grafana_admin_password
     pgadmin_admin_password   = var.pgadmin_admin_password

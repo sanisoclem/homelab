@@ -163,6 +163,19 @@ variable "renovate_token" {
   default     = ""
 }
 
+variable "finance_assistant" {
+  type = object({
+    claude_code_oauth_token = string
+    slack_bot_token         = string
+    slack_app_token         = string
+    slack_owner_id          = string
+    redbark_api_key         = string
+    ghcr_token              = string
+  })
+  description = "The finance assistant's Claude Code subscription token, Slack app, Redbark key, and the GHCR token of github_user that pulls its private images"
+  sensitive   = true
+}
+
 variable "stable_secrets" {
   type = object({
     grafana_admin_password   = string
