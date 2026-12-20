@@ -169,6 +169,8 @@ variable "finance_assistant" {
     slack_bot_token         = string
     slack_app_token         = string
     slack_owner_id          = string
+    slack_partner_id        = string
+    slack_channel_id        = string
     redbark_api_key         = string
     ghcr_token              = string
   })

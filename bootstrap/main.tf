@@ -57,6 +57,8 @@ module "bootstrap" {
     slack_bot_token         = var.finance_slack_bot_token
     slack_app_token         = var.finance_slack_app_token
     slack_owner_id          = var.finance_slack_owner_id
+    slack_partner_id        = var.finance_slack_partner_id
+    slack_channel_id        = var.finance_slack_channel_id
     redbark_api_key         = var.finance_redbark_api_key
     ghcr_token              = var.finance_ghcr_token
   }

@@ -167,7 +167,19 @@ variable "finance_slack_app_token" {
 
 variable "finance_slack_owner_id" {
   type        = string
-  description = "Slack member ID of the only person the finance assistant takes messages from"
+  description = "Slack member ID of the finance assistant's owner, who can instruct it on everything"
+  default     = ""
+}
+
+variable "finance_slack_partner_id" {
+  type        = string
+  description = "Slack member ID of the owner's partner, who can instruct the finance assistant on her own workspace and Joint"
+  default     = ""
+}
+
+variable "finance_slack_channel_id" {
+  type        = string
+  description = "Slack channel ID of the shared finance channel, where the assistant posts Joint updates. Invite the bot to it"
   default     = ""
 }
 
