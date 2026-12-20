@@ -190,6 +190,13 @@ variable "finance_redbark_api_key" {
   default     = ""
 }
 
+variable "finance_paperless_token" {
+  type        = string
+  description = "API token of the Paperless user finance-bot, which may only view and add documents and view tasks"
+  sensitive   = true
+  default     = ""
+}
+
 variable "finance_ghcr_token" {
   type        = string
   description = "Classic GitHub token of github_user with only read:packages, to pull the finance assistant's private images"

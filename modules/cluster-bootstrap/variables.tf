@@ -172,9 +172,10 @@ variable "finance_assistant" {
     slack_partner_id        = string
     slack_channel_id        = string
     redbark_api_key         = string
+    paperless_token         = string
     ghcr_token              = string
   })
-  description = "The finance assistant's Claude Code subscription token, Slack app, Redbark key, and the GHCR token of github_user that pulls its private images"
+  description = "The finance assistant's Claude Code subscription token, Slack app, Redbark key, Paperless token, and the GHCR token of github_user that pulls its private images"
   sensitive   = true
 }
 
