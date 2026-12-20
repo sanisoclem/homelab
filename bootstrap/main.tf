@@ -61,6 +61,8 @@ module "bootstrap" {
     slack_channel_id        = var.finance_slack_channel_id
     redbark_api_key         = var.finance_redbark_api_key
     paperless_token         = var.finance_paperless_token
+    mail_user               = var.finance_mail_user
+    mail_password           = var.finance_mail_password
     ghcr_token              = var.finance_ghcr_token
   }
 

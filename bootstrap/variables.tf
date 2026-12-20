@@ -192,7 +192,21 @@ variable "finance_redbark_api_key" {
 
 variable "finance_paperless_token" {
   type        = string
-  description = "API token of the Paperless user finance-bot, which may only view and add documents and view tasks"
+  description = "API token of the Paperless user finance-bot, which may only view, add and change documents, view and add tags, and view tasks"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_mail_user" {
+  type        = string
+  description = "IMAP username Proton Bridge gives the finance assistant's mailbox (info in its shell)"
+  sensitive   = true
+  default     = ""
+}
+
+variable "finance_mail_password" {
+  type        = string
+  description = "IMAP password Proton Bridge generates for the finance assistant's mailbox (info in its shell)"
   sensitive   = true
   default     = ""
 }

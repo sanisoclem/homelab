@@ -285,6 +285,8 @@ resource "kubernetes_secret" "finance_assistant" {
     slack-channel-id        = var.finance_assistant.slack_channel_id
     redbark-api-key         = var.finance_assistant.redbark_api_key
     paperless-token         = var.finance_assistant.paperless_token
+    mail-user               = var.finance_assistant.mail_user
+    mail-password           = var.finance_assistant.mail_password
     ghcr-user               = var.github_user
     ghcr-token              = var.finance_assistant.ghcr_token
   }
